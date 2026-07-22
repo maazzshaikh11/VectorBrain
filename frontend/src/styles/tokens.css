@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500&display=swap');
+
+:root {
+  /* Typography */
+  --font-family: 'Google Sans Text', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-size-xs: 11.01px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-lg: 13.33px;
+  --font-size-xl: 14px;
+  --font-size-2xl: 16px;
+  --font-size-3xl: 18px;
+  --font-size-4xl: 20px;
+
+  --font-weight-base: 500;
+  --line-height-base: 16px;
+
+  /* Colors */
+  --color-text-primary: #c4c7c5;
+  --color-text-secondary: #ffffff;
+  --color-text-tertiary: #f2f2f2;
+  --color-text-inverse: #c7c7c7;
+  
+  --color-surface-base: #000000;
+  --color-surface-muted: #1a1d22;
+  --color-surface-raised: #22262b;
+
+  /* Spacing */
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-3: 4px;
+  --space-4: 5px;
+  --space-5: 6px;
+  --space-6: 7px;
+  --space-7: 8px;
+  --space-8: 12px;
+
+  /* Radius */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-2xl: 50px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --motion-instant: 150ms;
+  --motion-fast: 200ms;
+  --motion-normal: 280ms;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-base);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: inherit;
+}
