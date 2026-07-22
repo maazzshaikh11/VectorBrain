@@ -48,3 +48,19 @@ CREATE INDEX IF NOT EXISTS documents_notebook_idx
 
 CREATE INDEX IF NOT EXISTS messages_notebook_idx
     ON messages(notebook_id, created_at);
+
+-- ── Query Cache (semantic caching) ───────────────────────────────────────
+CREATE TABLE IF NOT EXISTS query_cache (
+    id SERIAL PRIMARY KEY,
+    notebook_id INT REFERENCES notebooks(id) ON DELETE CASCADE,
+    question TEXT NOT NULL,
+    question_embedding vector(384),
+    answer TEXT NOT NULL,
+    sources JSONB,
+    document_ids INT[],
+    created_at TIMESTAMP DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS query_cache_embedding_idx
+    ON query_cache USING ivfflat (question_embedding vector_cosine_ops);
+

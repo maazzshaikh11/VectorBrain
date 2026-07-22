@@ -109,8 +109,9 @@ export async function createNotebook(name) {
  * @param {Array<number>|null} documentIds
  * @param {Function} onToken - called for every text chunk (token)
  * @param {Function} onSources - called when the final sources event arrives
+ * @param {Function} onCached - called when the cache status event arrives
  */
-export async function sendMessageStream(question, notebookId = null, documentIds = null, onToken, onSources) {
+export async function sendMessageStream(question, notebookId = null, documentIds = null, onToken, onSources, onCached = () => {}) {
   const response = await fetch(`${BASE_URL}/api/chat/stream`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -146,12 +147,14 @@ export async function sendMessageStream(question, notebookId = null, documentIds
         currentEvent = line.slice(7).trim();
       } else if (line.startsWith('data: ')) {
         const data = line.slice(6);
-        if (currentEvent === 'sources') {
+        if (currentEvent === 'cached') {
+          onCached(data === 'true');
+        } else if (currentEvent === 'sources') {
           onSources(JSON.parse(data));
         } else if (currentEvent === 'error') {
           throw new Error(data);
         } else {
-          onToken(data);
+          onToken(decodeURIComponent(data));
         }
       } else if (line === '') {
         currentEvent = 'message'; // reset after blank line

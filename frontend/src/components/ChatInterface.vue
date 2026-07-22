@@ -53,6 +53,11 @@
               class="citation-chip"
             >{{ cite }}</span>
           </div>
+
+          <!-- Semantic Cache Indicator -->
+          <div v-if="msg.role === 'assistant' && msg.cached" class="cached-badge">
+            ⚡ Semantic Cache Hit
+          </div>
         </div>
       </div>
     </div>
@@ -182,6 +187,7 @@ async function sendMessage(questionOverride = null) {
   try {
     let fullContent = '';
     let isFirstToken = true;
+    let isCachedHit = false;
 
     await sendMessageStream(
       question,
@@ -195,6 +201,7 @@ async function sendMessage(questionOverride = null) {
           citations: [],
           isLoading: false,
           isError: false,
+          cached: isCachedHit,
         });
         
         if (isFirstToken) {
@@ -212,7 +219,11 @@ async function sendMessage(questionOverride = null) {
           citations,
           isLoading: false,
           isError: false,
+          cached: isCachedHit,
         });
+      },
+      (cachedVal) => {
+        isCachedHit = cachedVal;
       }
     );
   } catch (err) {
@@ -445,6 +456,21 @@ function retry(msg) {
   font-size: var(--font-size-xs);
   padding: var(--space-2) var(--space-5);
   border-radius: var(--radius-pill);
+}
+
+.cached-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  background: rgba(170, 59, 255, 0.1);
+  border: 1px solid rgba(170, 59, 255, 0.3);
+  color: var(--accent);
+  font-size: var(--font-size-xs);
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  margin-top: var(--space-1);
 }
 
 /* ── Typing Indicator ───────────────────────────────────────────────── */
